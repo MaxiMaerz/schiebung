@@ -629,7 +629,7 @@ impl UrdfLoader {
 }
 
 /// Python bindings for schiebung-core
-#[pymodule]
+#[pymodule(gil_used = true)]
 fn schiebung(_py: Python, m: &Bound<PyModule>) -> PyResult<()> {
     m.add_class::<BufferTree>()?;
     m.add_class::<StampedIsometry>()?;
