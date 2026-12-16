@@ -332,7 +332,7 @@ fn comms_err_to_pyerr(err: CommsError) -> PyErr {
 }
 
 /// Python bindings for schiebung-server (transform server with Rerun visualization)
-#[pymodule(name = "schiebung_server")]
+#[pymodule(name = "schiebung_server", gil_used = true)]
 fn schiebung_server_module(_py: Python, m: &Bound<PyModule>) -> PyResult<()> {
     m.add_class::<Server>()?;
     m.add_class::<ServerHandle>()?;

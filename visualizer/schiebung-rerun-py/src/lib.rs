@@ -783,7 +783,7 @@ impl RerunBufferTree {
 }
 
 /// Python bindings for schiebung with Rerun visualization.
-#[pymodule(name = "schiebung_rerun")]
+#[pymodule(name = "schiebung_rerun", gil_used = true)]
 fn schiebung_rerun_module(py: Python<'_>, m: &Bound<PyModule>) -> PyResult<()> {
     m.add_class::<RerunBufferTree>()?;
     m.add_class::<RerunObserver>()?;
